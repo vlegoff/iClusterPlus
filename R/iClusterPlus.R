@@ -358,10 +358,12 @@ iClusterPlus = function(dt1,dt2=NULL,dt3=NULL,dt4=NULL,type=c("gaussian","binomi
   }
   
   dif = 1
+  dif.save = vector(mode="numeric", length=maxiter)
   iter = 0
   lastZ = matrix(rnorm(n*K,0,1),ncol=K)
   newZ = NULL
   while(iter<maxiter && dif>eps) {
+      print(iter)
     iter = iter + 1
 #    cat(iter,' ')
     newZ = mcmcMix(Data[[1]],Data[[2]],Data[[3]],Data[[4]],ndt,sdev,lastZ,n,K,n.burnin,n.draw)
@@ -412,12 +414,15 @@ iClusterPlus = function(dt1,dt2=NULL,dt3=NULL,dt4=NULL,type=c("gaussian","binomi
       Beta[[i]] = Data[[i]]$Beta
     }
     dif = max(allDif)
+    print(dif)
+    dif.save[iter] = dif
   }
 #  cat('\n')
   for(i in 1:ndt){
     Dif[[i]] = summary(Dif[[i]])
     colnames(Dif[[i]])=c("alpha",paste("beta",1:(ncol(Dif[[i]])-1),sep=""))
   }
+  dif.save = dif.save[1:iter]
   
   kmeans.fit=kmeans(newZ$meanZ,K+1,nstart=100)
   clusters=kmeans.fit$cluster
@@ -426,6 +431,6 @@ iClusterPlus = function(dt1,dt2=NULL,dt3=NULL,dt4=NULL,type=c("gaussian","binomi
   BIC = totalBIC(Data,newZ$meanZ,ndt,K)
   devRatio = dev.ratio(Data,newZ$meanZ,alpha,lambda,ndt,K)
   list(alpha=Alpha,beta=Beta,clusters=clusters,centers=centers,meanZ=newZ$meanZ,
-       BIC=BIC,dev.ratio=devRatio,dif=Dif)
+       BIC=BIC,dev.ratio=devRatio,dif=Dif, dif.save=dif.save)
 }
 

@@ -113,7 +113,7 @@ iCluster2 = function(x, K, lambda, method=c("lasso","enet","flasso","glasso","gf
         
   Bmat = matrix(ires$B,ncol=K)
   #Bmat[Bmat==eps2]=0
-  Bmat[abs(Bmat)<= 1/n]=0
+  #Bmat[abs(Bmat)<= 1/n]=0
 
 #  Blist = NULL
 #  s = 0

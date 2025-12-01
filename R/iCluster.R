@@ -17,7 +17,8 @@
 ################################################################
 
 
-iCluster = function(datasets, k, lambda, scalar=FALSE, max.iter=50, epsilon=1e-3){
+iCluster = function(datasets, k, lambda, scalar=FALSE, max.iter=50, epsilon=1e-3,
+                    verbose=FALSE){
 
   n=dim(datasets[[1]])[1]
   m=length(datasets)
@@ -61,9 +62,9 @@ iCluster = function(datasets, k, lambda, scalar=FALSE, max.iter=50, epsilon=1e-3
   iter=1
   conv.rate=1
   save.conv.rate=NULL
-  cat(paste("K=",k,":",sep=""))
+  if (verbose) message(paste("K=",k,":",sep=""))
   while((iter<max.iter)&(conv.rate>epsilon)){
-  cat(iter)
+  if (verbose) message(iter)
 
   #E-step
   expZ.old=expZ
@@ -94,6 +95,7 @@ iCluster = function(datasets, k, lambda, scalar=FALSE, max.iter=50, epsilon=1e-3
   #monitor convergence based on expZ
   conv.rate=max(abs(expZ-expZ.old))
   save.conv.rate[iter]=conv.rate
+  if (verbose) message(conv.rate)
 
   iter=iter+1
 
