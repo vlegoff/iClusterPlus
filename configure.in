@@ -35,8 +35,10 @@ if test "x${FC}" != x; then
 	FC=`basename "${FC}"`
 fi
 
+# in a conda env is x86_64-conda-linux-gnu-gfortran (e.g)
+# so we have to match against *gfortran* and not gfortran*
 case "${FC}" in
-    gfortran*)
+    *gfortran*)
       echo "  R configured for gfortran; Good!"
       AC_SUBST(OUR_FCFLAGS, "-fdefault-real-8 -ffixed-form")
       AC_OUTPUT(src/Makevars)
@@ -44,6 +46,7 @@ case "${FC}" in
     *)
       echo "    Unsupported Fortran 90 compiler or Fortran 90"
       echo "    compilers unavailable! Stop!"
+      echo "    Detected compiler is ${FC}" #Clearer error message
       exit 1
       ;;
 esac
